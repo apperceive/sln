@@ -1953,7 +1953,7 @@ function _slnsite_project_submissions_complete($project) {
   if (isset($project->field_project_is_complete) && _slnsite_array_keys_exist($project->field_project_is_complete, LANGUAGE_NONE, 0, 'value') && $project->field_project_is_complete[LANGUAGE_NONE][0]['value'])
     return TRUE;
 
-  $planning_form = is_array($project->field_project_form_planning[LANGUAGE_NONE]) ? $project->field_project_form_planning[LANGUAGE_NONE][0]['nid'] : 0;
+  $planning_form = (isset($project->field_project_form_planning) && _slnsite_array_keys_exist($project->field_project_form_planning, LANGUAGE_NONE, 0, 'nid')) ? $project->field_project_form_planning[LANGUAGE_NONE][0]['nid'] : 0;
   
   $submissions = _slnsite_project_submissions($project->nid);
   foreach ($submissions as $submission) {
@@ -2117,7 +2117,11 @@ function _slnsite_count_project_plan_responses($project) {
 
   $project_type = count($project->field_project_type) ? $project->field_project_type[LANGUAGE_NONE][0]['tid'] : 0;
 
-  $plansurveynodeid = is_array($project->field_project_form_planning[LANGUAGE_NONE]) ? $project->field_project_form_planning[LANGUAGE_NONE][0]['nid'] : 0;
+  $plansurveynodeid = (isset($project->field_project_form_planning) && _slnsite_array_keys_exist($project->field_project_form_planning, LANGUAGE_NONE, 0, 'nid')) ? $project->field_project_form_planning[LANGUAGE_NONE][0]['nid'] : 0;
+  
+  // no planning form on this project, so there are no plan responses to count
+  if (!$plansurveynodeid)
+    return 0;
   
   $surveynode = node_load($plansurveynodeid);
   $submissionid = _slnsite_project_survey_submission($project, $plansurveynodeid);
