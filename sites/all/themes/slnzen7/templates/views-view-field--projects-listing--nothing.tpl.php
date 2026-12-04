@@ -49,7 +49,7 @@
   $project = node_load($row->nid);
 
  // skip planning form 
-  $planning_form = is_array($project->field_project_form_planning[LANGUAGE_NONE]) ?  $project->field_project_form_planning[LANGUAGE_NONE][0]['nid'] : 0;
+  $planning_form = (isset($project->field_project_form_planning) && _slnsite_array_keys_exist($project->field_project_form_planning, LANGUAGE_NONE, 0, 'nid')) ?  $project->field_project_form_planning[LANGUAGE_NONE][0]['nid'] : 0;
   
   
   //$planning_form =  _slnsite_array_keys_exist(array('field_project_form_planning', LANGUAGE_NONE, 0, 'nid'));

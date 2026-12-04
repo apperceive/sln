@@ -1525,7 +1525,7 @@ function _slnsite_submission_report($project, $surveynode, $submission, $templat
 
     if ($templatetid == SLN_TEMPLATE_SLQ360_SUBMISSION_REPORT) {
       $mcdata = _slnsite_project_submissions_summarize($project);
-      $planning_form = is_array($project->field_project_form_planning[LANGUAGE_NONE]) ? $project->field_project_form_planning[LANGUAGE_NONE][0]['nid'] : 0;
+      $planning_form = (isset($project->field_project_form_planning) && _slnsite_array_keys_exist($project->field_project_form_planning, LANGUAGE_NONE, 0, 'nid')) ? $project->field_project_form_planning[LANGUAGE_NONE][0]['nid'] : 0;
       $mapchartdataarr = array();
       $mcdata2 = array();
       foreach ($mcdata as $nid => $survey) {
